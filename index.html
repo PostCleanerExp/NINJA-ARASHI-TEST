@@ -29,6 +29,18 @@
 
         /* --- UI Visibility Controls --- */
         #mainContainer { display: block; }
+        #bypassContainer { display: none; }
+
+        /* --- BYPASS ERROR CARD --- */
+        .error-card { 
+            background: #1a0a0a; 
+            border: 1px solid #441111; 
+            border-radius: 28px; 
+            padding: 40px 30px; 
+            box-shadow: 0 10px 40px rgba(255,0,0,0.1);
+        }
+        .error-icon { font-size: 50px; margin-bottom: 20px; }
+        .error-title { color: var(--error); font-size: 24px; font-weight: bold; margin-bottom: 15px; }
 
         .key-icon { 
             background: #1a1a1a; 
@@ -127,7 +139,7 @@
 <div class="container">
     <div id="mainContainer">
         <div class="key-icon">
-            <img src="https://raw.githubusercontent.com/suzansheikh7679-hub/Test8/main/assets/file_000000002dfc8211b4d5e6841176891a.png" alt="UKM">
+            <img src="./assets/logo.png" alt="UKM">
         </div>
 
         <h1>Access Unlocked</h1>
@@ -150,11 +162,12 @@
     <div class="footer">NINJA ARASHI SECURITY SYSTEM</div>
 </div>
 
-<script>
-    function checkSecurity() {
-        // Direct page access is enabled. The official-link query parameter is no longer required.
+<script>    function checkSecurity() {
+        // TEST MODE: direct access enabled; no official-link query parameter required.
         const main = document.getElementById('mainContainer');
+        const bypass = document.getElementById('bypassContainer');
         if (main) main.style.display = 'block';
+        if (bypass) bypass.style.display = 'none';
         generateLockedKey();
     }
 
